@@ -38,7 +38,7 @@ public class SensitiveDataConverter extends MessageConverter {
     private static final Pattern LOCAL_PARAM_SENSITIVE_VALUE_PATTERN = Pattern.compile(
             "(?s)(\\\\{[^{}]*?\\\"prop\\\"\\s*:\\s*\\\"(?:access[-_.]?key|secret[-_.]?key"
                     + "|accesskeyid|accesskeysecret|secretaccesskey)\\\"[^{}]*?\\\"value\\\"\\s*:\\s*\\\")"
-                    + "((?:\\\\\\\\.|[^\\\\\\\"])*)"
+                    + "([^\\\"]*)"
                     + "(\\\")",
             Pattern.CASE_INSENSITIVE);
     private static final Set<String> maskPatterns = new HashSet<>();
